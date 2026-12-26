@@ -10,15 +10,27 @@
 <body>
 <header>
 <h1>ذِكْر</h1>
+<div class="dates"><span id="hijri"></span><span id="greg"></span></div>
+<a class="nextp" href="#prayer" id="next">مواقيت الصلاة</a>
 <p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
 <div class="tools"><button id="dark">الوضع الليلي</button><button id="bigger" aria-label="تكبير الخط">أ+</button><button id="smaller" aria-label="تصغير الخط">أ−</button></div>
 </header>
-<nav id="nav"><a href="#home">الرئيسية</a><a href="#morning">الصباح</a><a href="#evening">المساء</a><a href="#adhkar">الأذكار</a><a href="#masbaha">المسبحة</a><a href="#quran">القرآن</a></nav>
+<nav id="nav"><a href="#home">الرئيسية</a><a href="#morning">الصباح</a><a href="#evening">المساء</a><a href="#adhkar">الأذكار</a><a href="#masbaha">المسبحة</a><a href="#quran">القرآن</a><a href="#prayer">الصلاة</a><a href="#duas">الأدعية</a><a href="#names">أسماء الله</a><a href="#hadith">الأحاديث</a><a href="#learn">تعلّم دينك</a><a href="#seerah">السيرة</a><a href="#search">🔍 بحث</a></nav>
 <main id="view"></main>
+<div id="toast" hidden role="alert"><span></span><button class="mini">إغلاق</button></div>
 <script src="data/adhkar.js"></script>
 <script src="data/surahs.js"></script>
 <script src="data/mushaf.js"></script>
+<script src="data/names.js"></script>
+<script src="data/duas.js"></script>
+<script src="data/hadith.js"></script>
+<script src="data/learn.js"></script>
+<script src="data/timings-mustafa.js"></script>
+<script src="js/adhan-lib.js"></script>
 <script src="js/mushaf.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/sections.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

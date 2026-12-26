@@ -49,6 +49,7 @@ function showPage(n){
 
   const paint=k=>view.querySelectorAll('.w').forEach(w=>w.classList.toggle('mark',w.dataset.k===k));
   if(mark)paint(mark);
+  mountPlayer(n);
   view.querySelectorAll('.w').forEach(w=>w.onclick=()=>{save('quran-mark',w.dataset.k);paint(w.dataset.k)});
 
   const fonts=new Set([1,0]);lines.filter(Array.isArray).forEach(l=>l.forEach(w=>fonts.add(w[0])));

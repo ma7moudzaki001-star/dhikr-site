@@ -17,6 +17,13 @@ function home(){
   <a class="tile main" href="#${now[0]}">${now[1]}<small>وقتها الآن</small></a>
   <a class="tile" href="#quran">القرآن الكريم<small>١١٤ سورة</small></a>
   <a class="tile" href="#masbaha">المسبحة<small>عدّاد حر</small></a>
+  <a class="tile" href="#prayer">مواقيت الصلاة<small>والأذان</small></a>
+  <a class="tile" href="#duas">أهم الأدعية<small>قرآن وسنة</small></a>
+  <a class="tile" href="#names">أسماء الله الحسنى<small>٩٩ اسمًا</small></a>
+  <a class="tile" href="#hadith">الأحاديث<small>صحيحة</small></a>
+  <a class="tile" href="#learn">تعلّم دينك<small>الأركان والوضوء والصلاة</small></a>
+  <a class="tile" href="#seerah">السيرة النبوية<small>ﷺ</small></a>
+  <a class="tile" href="#search">البحث<small>في الموقع كله</small></a>
   ${last?`<a class="tile" href="#page-${last}">تابع القراءة<small>صفحة ${ar(last)}</small></a>`:''}
   ${ADHKAR.filter(c=>c[0]!==now[0]).map(c=>`<a class="tile" href="#${c[0]}">${c[1]}<small>${ar(c[2].length)} ذكر</small></a>`).join('')}
   </div>`;
@@ -66,11 +73,15 @@ function masbaha(){
 
 function route(){
   const h=location.hash.slice(1)||'home',pm=h.match(/^page-(\d+)$/),sm=h.match(/^surah-(\d+)$/);
-  if(pm&&MUSHAF[pm[1]-1])showPage(+pm[1]);
+  stopAudio();
+  const extra={prayer:prayerPage,duas:duasPage,names:namesPage,hadith:hadithPage,search:searchPage};
+  if(extra[h])extra[h]();
+  else if(h==='learn'||LEARN.some(l=>l[0]===h))learnPage(h==='learn'?'learn-islam':h);
+  else if(pm&&MUSHAF[pm[1]-1])showPage(+pm[1]);
   else if(sm&&SURAHS[sm[1]-1])showPage(SURAHS[sm[1]-1][3]);
   else if(h==='quran')quranIndex();else if(h==='masbaha')masbaha();
   else if(h==='adhkar')dhikr('sleep');else if(cat(h))dhikr(h);else home();
-  const tab=pm||sm||h==='quran'?'quran':['home','morning','evening','masbaha'].includes(h)?h:cat(h)||h==='adhkar'?'adhkar':'home';
+  const tab=h.startsWith('learn')?'learn':h==='seerah'?'seerah':pm||sm||h==='quran'?'quran':['home','morning','evening','masbaha','prayer','duas','names','hadith','search'].includes(h)?h:cat(h)||h==='adhkar'?'adhkar':'home';
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+tab));
   const on=$('#nav .on'),nv=$('#nav');if(on)nv.scrollBy({left:on.getBoundingClientRect().left+on.offsetWidth/2-innerWidth/2});
   scrollTo(0,0);
@@ -83,4 +94,4 @@ const look=()=>{setTimeout(()=>window.fitPage&&fitPage(),0);root.dataset.theme=t
 $('#dark').onclick=()=>{theme=theme==='dark'?'light':'dark';save('theme',theme);look()};
 $('#bigger').onclick=()=>{fs=Math.min(1.8,+(fs+.1).toFixed(1));save('font-scale',fs);look()};
 $('#smaller').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(1));save('font-scale',fs);look()};
-look();route();
+look();initPrayer();route();
