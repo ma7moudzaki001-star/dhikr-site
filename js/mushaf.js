@@ -41,7 +41,7 @@ function showPage(n){
   <div class="page"><div class="phead"><span>سورة ${SURAHS[sura-1][0]}</span><span>الجزء ${ar(juz)}</span></div>
   <div class="lines">${lines.map(l=>{
     if(l.h)return `<div class="line head" style="font-family:QCF4_QBSML">${l.c}</div>`;
-    if(l.b)return `<div class="line center" style="font-family:${fontName(1)}">${l.b}</div>`;
+    if(l.b)return `<div class="line center" style="font-family:QuranLocal;font-size:.9em">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`;
     return `<div class="line${short?' center':''}">${l.map(([f,c,s,a])=>`<span class="w" data-k="${s}:${a}" style="font-family:${fontName(f)}">${c}</span>`).join('')}</div>`;
   }).join('')}</div><div class="pnum">${ar(n)}</div></div>
   <div class="pager">${n>1?`<a class="mini" href="#page-${n-1}">الصفحة السابقة</a>`:''}${n<604?`<a class="mini" href="#page-${n+1}">الصفحة التالية</a>`:''}</div>
